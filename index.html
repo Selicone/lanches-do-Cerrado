@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lanches do Cerrado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="marca">Lanches do Cerrado</p>
+    <nav aria-label="Menu principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#pedido">Monte seu pedido</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="sobre">
+      <h1>Lanche feito na hora, com sabor da nossa terra</h1>
+      <p>A Lanches do Cerrado é uma lanchonete fictícia criada para estudantes e moradores
+        que querem conhecer o cardápio e calcular o valor do pedido antes de comprar.</p>
+    </section>
+
+    <section id="cardapio">
+      <h2>Cardápio</h2>
+      <div class="cartoes">
+        <article class="cartao destaque">
+          <img src="hamburguer.svg" alt="Hambúrguer com pão, carne, queijo e alface">
+          <h3>X-Cerrado</h3>
+          <p>Pão, carne, queijo e salada.</p>
+          <p class="preco">R$ 18,00</p>
+        </article>
+        <article class="cartao">
+          <img src="pastel.svg" alt="Pastel frito dourado">
+          <h3>Pastel de frango</h3>
+          <p>Massa crocante com frango temperado.</p>
+          <p class="preco">R$ 10,00</p>
+        </article>
+        <article class="cartao">
+          <img src="suco.svg" alt="Copo de suco amarelo com canudo">
+          <h3>Suco natural</h3>
+          <p>Copo de 400 ml, fruta da estação.</p>
+          <p class="preco">R$ 8,00</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pedido">
+      <h2>Monte seu pedido</h2>
+      <p>Informe as quantidades (de 0 a 20 de cada item).</p>
+      <form id="form-pedido" novalidate>
+        <label for="qtd-lanche">X-Cerrado</label>
+        <input type="number" id="qtd-lanche" min="0" max="20" value="0">
+
+        <label for="qtd-pastel">Pastel de frango</label>
+        <input type="number" id="qtd-pastel" min="0" max="20" value="0">
+
+        <label for="qtd-suco">Suco natural</label>
+        <input type="number" id="qtd-suco" min="0" max="20" value="0">
+
+        <button type="submit">Calcular total</button>
+        <button type="reset">Limpar</button>
+      </form>
+      <p id="resultado" role="status"></p>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <p>Contato: contato@lanchesdocerrado.example</p>
+    <p>Projeto de Introdução ao Desenvolvimento Web (UNEMAT) por Bruno de Souza Mota.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

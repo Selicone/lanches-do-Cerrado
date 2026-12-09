@@ -1,0 +1,241 @@
+/* Base e box model */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 160px;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #2b2118;
+  background: #fff9f0;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Cabeçalho: position + Flexbox */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #7a2e0e;
+  color: #fff;
+}
+
+.marca {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* Pseudoelemento */
+.marca::before {
+  content: "🌵 ";
+}
+
+/* Combinador descendente */
+.topo nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.topo nav a {
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Conteúdo */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+section {
+  margin-bottom: 32px;
+}
+
+h1,
+h2 {
+  color: #7a2e0e;
+  line-height: 1.2;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: 6px;
+  background: #e08a1e;
+}
+
+/* Grid */
+.cartoes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.cartao {
+  position: relative;
+  padding: 16px;
+  border: 2px solid #e8d3b5;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.cartao img {
+  width: 140px;
+  height: 140px;
+}
+
+/* Selo sobre o cartão */
+.destaque::before {
+  content: "Mais pedido";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: #7a2e0e;
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.preco {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #7a2e0e;
+}
+
+/* Formulário: seletor de atributo */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #b98b5e;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+button {
+  padding: 12px;
+  border: 2px solid #7a2e0e;
+  border-radius: 6px;
+  background: #7a2e0e;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#resultado {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+#resultado.erro {
+  color: #b00020;
+}
+
+#resultado.sucesso {
+  color: #1d6b32;
+}
+
+footer {
+  padding: 16px;
+  background: #2b2118;
+  color: #fff;
+  text-align: center;
+}
+
+/* Estados */
+.topo nav a:hover {
+  background: #a8461c;
+}
+
+button:hover {
+  background: #a8461c;
+}
+
+a:focus,
+button:focus,
+input:focus {
+  outline: 3px solid #ffb703;
+  outline-offset: 2px;
+}
+
+/* Computador */
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  .topo {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 12px 32px;
+  }
+
+  .cartoes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+/* Impressão */
+@media print {
+  nav,
+  button {
+    display: none !important;
+  }
+
+  .topo {
+    position: static;
+    background: none;
+    color: #000;
+  }
+
+  body,
+  footer {
+    background: #fff;
+    color: #000;
+  }
+
+  .cartoes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cartao {
+    break-inside: avoid;
+  }
+
+  .destaque::before {
+    background: none;
+    border: 1px solid #000;
+    color: #000;
+  }
+}
