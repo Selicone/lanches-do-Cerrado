@@ -5,9 +5,9 @@ Site de uma lanchonete fictícia, feito com HTML, CSS e JavaScript.
 - **Objetivo:** apresentar o cardápio e calcular o valor de um pedido.
 - **Público:** estudantes e moradores da região.
 
-## Integrantes e contribuições
+## Integrantes
 
-- Bruno de Souza Mota: (descreva aqui sua contribuição)
+- Bruno de Souza Mota
 
 ## Como abrir
 
